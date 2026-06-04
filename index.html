@@ -22,6 +22,14 @@
             --accent-success-hover: #059669;
             --accent-purple: #8b5cf6;
             --font-sans: 'Outfit', 'Noto Sans KR', sans-serif;
+            --cute-wallpaper: radial-gradient(circle at 14% 18%, rgba(255,255,255,0.92) 0 6%, transparent 6.5%),
+                              radial-gradient(circle at 20% 20%, rgba(255,255,255,0.88) 0 8%, transparent 8.5%),
+                              radial-gradient(circle at 72% 16%, rgba(255,255,255,0.8) 0 5%, transparent 5.5%),
+                              radial-gradient(circle at 80% 18%, rgba(255,255,255,0.86) 0 7%, transparent 7.5%),
+                              radial-gradient(circle at 24% 76%, rgba(254,249,195,0.96) 0 4%, transparent 4.5%),
+                              radial-gradient(circle at 31% 80%, rgba(251,207,232,0.82) 0 3%, transparent 3.5%),
+                              radial-gradient(circle at 66% 74%, rgba(255,255,255,0.88) 0 2%, transparent 2.5%),
+                              linear-gradient(160deg, #fde68a 0%, #bae6fd 44%, #bbf7d0 100%);
         }
 
         * {
@@ -195,6 +203,18 @@
             opacity: 1;
         }
 
+        .virtual-desktop.image-applied {
+            background-color: #bae6fd;
+            background-image: var(--cute-wallpaper);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .virtual-desktop.image-applied::after {
+            background: rgba(255, 255, 255, 0.05);
+            opacity: 1;
+        }
+
         /* Laser Scan Bar */
         .scanner-bar {
             position: absolute;
@@ -257,7 +277,8 @@
             z-index: 2;
             opacity: 0;
             transform: scale(0.97);
-            transition: border-color 0.8s, color 0.8s, opacity 0.8s, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            background: transparent;
+            transition: border-color 0.8s, color 0.8s, background 0.8s, opacity 0.8s, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.1);
         }
 
         .applied .virtual-border-box {
@@ -416,7 +437,7 @@
             flex: 1;
             display: grid;
             grid-template-columns: 210px 1fr;
-            height: calc(100% - 28px - 55px - 36px);
+            height: calc(100% - 28px - 82px - 36px);
             background: #121212;
         }
 
@@ -520,6 +541,7 @@
             background-image: radial-gradient(at 100% 0%, #38bdf8 0px, transparent 50%),
                               radial-gradient(at 0% 100%, #0ea5e9 0px, transparent 50%);
             background-size: cover;
+            background-position: center;
             position: relative;
             transform: scale(0.9);
             border: 1px solid #444;
@@ -531,9 +553,18 @@
             background: var(--theme-bg, #000);
         }
 
+        .image-selected .mini-preview-bg,
+        .image-applied .mini-preview-bg {
+            background-color: #bae6fd;
+            background-image: var(--cute-wallpaper);
+            background-size: cover;
+            background-position: center;
+        }
+
         .mini-preview-box {
             position: absolute;
             border: 1px solid var(--box-color, #fff);
+            background: var(--box-fill, transparent);
             opacity: 0.8;
             box-sizing: border-box;
         }
@@ -545,7 +576,7 @@
             left: 50%;
             transform: translateX(-50%);
             font-size: 5px;
-            background: var(--theme-bg, #000);
+            background: var(--label-bg, var(--theme-bg, #000));
             color: var(--box-color, #fff);
             padding: 0 1px;
             white-space: nowrap;
@@ -553,13 +584,14 @@
 
         /* App Theme Setting Panel */
         .app-theme-panel {
-            height: 55px;
+            height: 82px;
             background: #1e1e1e;
             border-top: 1px solid #2a2a2a;
             border-bottom: 1px solid #2a2a2a;
             padding: 6px 10px;
             display: grid;
             grid-template-columns: auto 130px 35px 1fr;
+            grid-template-rows: 24px 34px;
             align-items: center;
             gap: 8px;
         }
@@ -606,6 +638,67 @@
             color: #e5e7eb;
             cursor: pointer;
             justify-self: end;
+        }
+
+        .app-image-row {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .app-image-toggle {
+            justify-self: start;
+            flex: 0 0 auto;
+        }
+
+        .app-image-btn {
+            height: 24px;
+            min-width: 134px;
+            max-width: 175px;
+            background: #2d2d2d;
+            border: 1px solid #3d3d3d;
+            border-radius: 4px;
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-size: 8.5px;
+            font-weight: 700;
+            padding: 3px 7px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .app-image-btn.selected {
+            border-color: #f9a8d4;
+            background: rgba(249, 168, 212, 0.16);
+        }
+
+        .cute-thumb {
+            width: 22px;
+            height: 15px;
+            flex: 0 0 auto;
+            border-radius: 3px;
+            border: 1px solid rgba(255,255,255,0.35);
+            background-color: #bae6fd;
+            background-image: var(--cute-wallpaper);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .app-file-name {
+            display: block;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .app-fit-select {
+            width: 58px;
         }
 
         /* App Bottom Action Row */
@@ -1146,7 +1239,7 @@
                         <div class="app-titlebar">
                             <div class="app-title">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
-                                바탕화면 선긋기 매니저 v1.6
+                                바탕화면 선긋기 매니저 v1.7
                             </div>
                             <div class="window-controls">
                                 <span class="win-btn win-min"></span>
@@ -1202,6 +1295,22 @@
                                 <input type="checkbox" id="use-group-color" onchange="toggleGroupColors()">
                                 그룹별 고유 컬러 선 사용
                             </label>
+                            <div class="app-image-row">
+                                <label class="app-checkbox-container app-image-toggle">
+                                    <input type="checkbox" id="use-image-bg" onchange="toggleImageBackground()">
+                                    이미지 위에 합성
+                                </label>
+                                <button class="app-image-btn" id="btn-image-select" onclick="selectCuteImage()">
+                                    <span class="cute-thumb"></span>
+                                    <span class="app-file-name" id="image-file-label">배경 이미지 선택</span>
+                                </button>
+                                <span class="app-label">배치:</span>
+                                <select class="app-select app-fit-select" id="fit-selector">
+                                    <option>채우기</option>
+                                    <option>맞춤</option>
+                                    <option>늘이기</option>
+                                </select>
+                            </div>
                         </div>
 
                         <!-- Bottom action controller -->
@@ -1216,7 +1325,7 @@
 
                                 <!-- Pulsing Action Tooltips -->
                                 <div class="tooltip-hint" id="hint-scan">눌러보세요! (스캔 시작)</div>
-                                <div class="tooltip-hint" id="hint-theme">테마를 변경해 보세요!</div>
+                                <div class="tooltip-hint" id="hint-theme">귀여운 배경 이미지를 골라보세요!</div>
                                 <div class="tooltip-hint" id="hint-apply">눌러보세요! (바탕화면 적용)</div>
                             </div>
                         </div>
@@ -1303,9 +1412,12 @@
         let isApplied = false;
         let selectedTheme = 'pinkgray';
         let useGroupColors = false;
+        let useImageBackground = false;
+        let selectedVirtualImage = false;
 
         const groupOriginalTitles = ["오피스/업무", "게임/여가", "디자인/영상"];
         let groupCurrentTitles = [...groupOriginalTitles];
+        const virtualImageName = "구름정원_가상배경.png";
 
         const themePresets = {
             pinkgray: { bg: '#2b2527', line: '#fca1b4' },
@@ -1321,6 +1433,7 @@
 
         // Initial setup
         updateThemePreviewBlock();
+        updateImageControls();
 
         // RUN AUTOPLAY SIMULATION ON LOAD
         window.addEventListener('DOMContentLoaded', () => {
@@ -1353,17 +1466,16 @@
                     document.getElementById('btn-apply').disabled = false;
                     updateAppPreviewBoxStyles();
 
-                    // Step 3: Theme Change (at 4.2s)
+                    // Step 3: Choose cute virtual image (at 4.2s)
                     setTimeout(() => {
-                        document.getElementById('theme-selector').value = 'pinkgray';
-                        changeTheme();
-                        statusBar.textContent = "테마가 'Pink Gray'로 변경되었습니다.";
+                        selectCuteImage(true);
+                        statusBar.textContent = `가상 배경 이미지 '${virtualImageName}'를 선택했습니다.`;
 
-                        // Step 4: Apply wallpaper (at 5.5s)
+                        // Step 4: Apply wallpaper (at 5.7s)
                         setTimeout(() => {
                             applyWallpaper();
 
-                            // Step 5: Autoplay Ends, transition to Interactive Mode (at 7.2s)
+                            // Step 5: Autoplay Ends, transition to Interactive Mode (at 7.5s)
                             setTimeout(() => {
                                 // Enable interaction
                                 document.getElementById('autoplay-blocker').style.display = 'none';
@@ -1379,7 +1491,7 @@
 
                             }, 1700);
 
-                        }, 1300);
+                        }, 1500);
 
                     }, 1200);
 
@@ -1420,9 +1532,9 @@
                     btnScan.disabled = false;
                     updateAppPreviewBoxStyles();
 
-                    // Highlight theme change next
+                    // Highlight image selection next
                     showTooltip('hint-theme');
-                    document.getElementById('theme-selector').classList.add('pulse-select');
+                    document.getElementById('btn-image-select').classList.add('pulse-select');
                     
                 }, 1800);
             }, 600);
@@ -1455,6 +1567,58 @@
             const miniBox = document.getElementById(`mp-box-${index}`);
             if (miniBox) {
                 miniBox.setAttribute('data-label', groupCurrentTitles[index]);
+            }
+        }
+
+        function hexToRgba(hex, alpha) {
+            const value = (hex || '#ffffff').replace('#', '');
+            const normalized = value.length === 3 ? value.split('').map(ch => ch + ch).join('') : value;
+            const r = parseInt(normalized.slice(0, 2), 16);
+            const g = parseInt(normalized.slice(2, 4), 16);
+            const b = parseInt(normalized.slice(4, 6), 16);
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+
+        function updateImageControls() {
+            const desktop = document.getElementById('desktop');
+            const checkbox = document.getElementById('use-image-bg');
+            const imageBtn = document.getElementById('btn-image-select');
+            const imageLabel = document.getElementById('image-file-label');
+
+            if (checkbox) checkbox.checked = useImageBackground;
+            if (desktop) desktop.classList.toggle('image-selected', selectedVirtualImage);
+            if (imageBtn) imageBtn.classList.toggle('selected', selectedVirtualImage);
+            if (imageLabel) imageLabel.textContent = selectedVirtualImage ? virtualImageName : '배경 이미지 선택';
+        }
+
+        function toggleImageBackground() {
+            useImageBackground = document.getElementById('use-image-bg').checked;
+            if (!useImageBackground) {
+                selectedVirtualImage = false;
+                document.getElementById('desktop').classList.remove('image-applied');
+                document.getElementById('btn-apply').classList.remove('pulse-target');
+            }
+            updateImageControls();
+            updateAppPreviewBoxStyles();
+        }
+
+        function selectCuteImage(isAuto = false) {
+            useImageBackground = true;
+            selectedVirtualImage = true;
+            updateImageControls();
+            updateAppPreviewBoxStyles();
+
+            hideAllTooltips();
+            document.getElementById('btn-image-select').classList.remove('pulse-select');
+
+            if (isScanned) {
+                document.getElementById('app-status-bar').textContent = `선택 완료: ${virtualImageName}`;
+                showTooltip('hint-apply');
+                document.getElementById('btn-apply').classList.add('pulse-target');
+            }
+
+            if (!isAuto) {
+                showToast("🖼️ 가상 배경 이미지가 선택되었습니다.");
             }
         }
 
@@ -1497,13 +1661,15 @@
         function updateAppPreviewBoxStyles() {
             const theme = themePresets[selectedTheme];
             const miniBg = document.getElementById('mini-preview');
-            miniBg.style.setProperty('--theme-bg', theme.bg);
+            miniBg.style.setProperty('--theme-bg', selectedVirtualImage ? 'rgba(15, 23, 42, 0.76)' : theme.bg);
+            miniBg.style.setProperty('--label-bg', selectedVirtualImage ? 'rgba(15, 23, 42, 0.76)' : theme.bg);
 
             for (let i = 0; i < 3; i++) {
                 const miniBox = document.getElementById(`mp-box-${i}`);
                 if (miniBox) {
                     const boxColor = useGroupColors ? groupColorHexes[i] : theme.line;
                     miniBox.style.setProperty('--box-color', boxColor);
+                    miniBox.style.setProperty('--box-fill', selectedVirtualImage ? hexToRgba(boxColor, 0.18) : 'transparent');
                     miniBox.setAttribute('data-label', groupCurrentTitles[i]);
                 }
             }
@@ -1512,6 +1678,9 @@
         // 3. Apply Wallpapers
         function applyWallpaper() {
             if (!isScanned) return;
+            if (useImageBackground && !selectedVirtualImage) {
+                selectCuteImage(true);
+            }
 
             // Remove pulse
             document.getElementById('btn-apply').classList.remove('pulse-target');
@@ -1520,13 +1689,17 @@
             const theme = themePresets[selectedTheme];
             const desktop = document.getElementById('desktop');
             const statusBar = document.getElementById('app-status-bar');
+            const applyImageMode = selectedVirtualImage;
             
-            statusBar.textContent = "HTML을 바탕화면 이미지로 변환 및 합성 적용 중...";
+            statusBar.textContent = applyImageMode
+                ? "선택한 이미지를 모니터 해상도에 맞춰 반투명 합성 중..."
+                : "HTML을 바탕화면 이미지로 변환 및 합성 적용 중...";
             
             setTimeout(() => {
                 isApplied = true;
                 desktop.classList.add('applied');
-                desktop.style.setProperty('--theme-bg', theme.bg);
+                desktop.classList.toggle('image-applied', applyImageMode);
+                desktop.style.setProperty('--theme-bg', applyImageMode ? 'rgba(255, 255, 255, 0.05)' : theme.bg);
                 
                 for (let i = 0; i < 3; i++) {
                     const vbox = document.getElementById(`vbox-${i}`);
@@ -1535,11 +1708,14 @@
                     
                     vbox.style.borderColor = lineColor;
                     vbox.style.color = lineColor;
-                    vboxTitle.style.background = theme.bg;
+                    vbox.style.background = applyImageMode ? hexToRgba(lineColor, 0.16) : 'transparent';
+                    vboxTitle.style.background = applyImageMode ? 'rgba(15, 23, 42, 0.78)' : theme.bg;
                     vboxTitle.textContent = groupCurrentTitles[i];
                 }
 
-                statusBar.textContent = "배경화면 개별 합성 적용이 완료되었습니다!";
+                statusBar.textContent = applyImageMode
+                    ? "선택 이미지 위에 반투명 선/영역 합성이 완료되었습니다!"
+                    : "배경화면 개별 합성 적용이 완료되었습니다!";
                 updateAppPreviewBoxStyles();
                 showToast("🎉 배경화면 적용 및 설정 저장이 완료되었습니다!");
 
@@ -1560,6 +1736,8 @@
             isScanned = false;
             isApplied = false;
             useGroupColors = false;
+            useImageBackground = false;
+            selectedVirtualImage = false;
             selectedTheme = 'pinkgray';
             groupCurrentTitles = [...groupOriginalTitles];
 
@@ -1567,21 +1745,26 @@
             hideAllTooltips();
             document.getElementById('btn-reset').classList.remove('pulse-target-green');
             document.getElementById('theme-selector').classList.remove('pulse-select');
+            document.getElementById('btn-image-select').classList.remove('pulse-select');
             document.getElementById('btn-scan').classList.remove('pulse-target');
             document.getElementById('btn-apply').classList.remove('pulse-target');
 
             // Reset forms
             document.getElementById('theme-selector').value = 'pinkgray';
             document.getElementById('use-group-color').checked = false;
+            document.getElementById('use-image-bg').checked = false;
             
             const desktop = document.getElementById('desktop');
             desktop.classList.remove('applied');
+            desktop.classList.remove('image-selected');
+            desktop.classList.remove('image-applied');
             desktop.style.removeProperty('--theme-bg');
 
             for (let i = 0; i < 3; i++) {
                 const vbox = document.getElementById(`vbox-${i}`);
                 vbox.style.borderColor = 'transparent';
                 vbox.style.color = 'transparent';
+                vbox.style.background = 'transparent';
             }
 
             document.getElementById('list-placeholder').style.display = 'flex';
@@ -1594,13 +1777,16 @@
             // Reset mini preview
             const miniBg = document.getElementById('mini-preview');
             miniBg.style.removeProperty('--theme-bg');
+            miniBg.style.removeProperty('--label-bg');
             for (let i = 0; i < 3; i++) {
                 const miniBox = document.getElementById(`mp-box-${i}`);
                 miniBox.style.removeProperty('--box-color');
+                miniBox.style.removeProperty('--box-fill');
                 miniBox.setAttribute('data-label', `그룹 ${i+1}`);
             }
 
             updateThemePreviewBlock();
+            updateImageControls();
             const app = document.getElementById('app-window');
             app.classList.remove('hidden');
             app.classList.remove('maximized');
